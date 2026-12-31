@@ -66,7 +66,7 @@ for(let m=idx?12:11;m>=1;m--){
             d+'-'+pad(day+1),
             pad(hour+1)+':'+pad((minute+7)%60),
             '적금',
-            720000+m*2000
+            -(720000+m*2000)
         ],
         [
             d+'-'+pad(day),
@@ -75,7 +75,7 @@ for(let m=idx?12:11;m>=1;m--){
             4972654+m*15742
         ]
     );
-}m>=1;m--){let d='2026-'+String(m).padStart(2,'0');base.push([d+'-26','12:15','적금',-(720000+m*2000)],[d+'-25','09:33','(주)라인파이낸셜',4972654+m*15742])}
+}
 let balance=accounts[idx][2]
 let r=transactions.filter(t=>t[4]===idx).concat(base).map(([d,time,n,v])=>{let left=balance;balance-=v;return {d,time,n,v,left}}).filter(t=>t.d>=f.start&&t.d<=f.end&&(!f.kind||(f.kind===1?t.v>0:t.v<0)))
 if(f.sort)r.reverse()
